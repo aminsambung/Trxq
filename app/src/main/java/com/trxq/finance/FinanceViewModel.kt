@@ -18,13 +18,13 @@ class FinanceViewModel(
         initialValue = emptyList()
     )
 
-    // Menambahkan transaksi baru
     fun add(
         type: String,
         amount: Long,
         category: String,
         note: String,
-        date: String
+        date: String,
+        vehicle: String = ""
     ) {
         viewModelScope.launch {
             dao.insert(
@@ -33,34 +33,25 @@ class FinanceViewModel(
                     amount = amount,
                     category = category,
                     note = note,
-                    date = date
+                    date = date,
+                    vehicle = vehicle
                 )
             )
         }
     }
 
-    // Menyimpan transaksi yang sudah dibuat
     fun insert(item: Transaction) {
-        viewModelScope.launch {
-            dao.insert(item)
-        }
+        viewModelScope.launch { dao.insert(item) }
     }
 
-    // Memperbarui transaksi
     fun update(item: Transaction) {
-        viewModelScope.launch {
-            dao.update(item)
-        }
+        viewModelScope.launch { dao.update(item) }
     }
 
-    // Menghapus transaksi
     fun delete(item: Transaction) {
-        viewModelScope.launch {
-            dao.delete(item)
-        }
+        viewModelScope.launch { dao.delete(item) }
     }
 
-    // Mengganti seluruh data transaksi
     fun replace(items: List<Transaction>) {
         viewModelScope.launch {
             dao.clear()
