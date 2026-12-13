@@ -177,7 +177,7 @@ fun FinanceApp(context: Context, vm: FinanceViewModel, onLanguageChange: (String
                     Triple(stringResource(id = R.string.nav_summary), Icons.Default.Home, 0),
                     Triple(stringResource(id = R.string.nav_transactions), Icons.Default.List, 1),
                     Triple("Motor", Icons.Default.Build, 2),
-                    Triple(stringResource(id = R.string.nav_report), Icons.Default.PieChart, 3),
+                    Triple(stringResource(id = R.string.nav_report), Icons.Default.Menu, 3),       // ✅
                     Triple(stringResource(id = R.string.settings), Icons.Default.Settings, 4)
                 )
                 navItems.forEach { (label, icon, index) ->
