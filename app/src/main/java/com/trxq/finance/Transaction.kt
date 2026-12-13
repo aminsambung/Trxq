@@ -11,5 +11,6 @@ data class Transaction(
     val amount: Long,
     val category: String,
     val note: String,
-    val date: String
+    val date: String,
+    val vehicle: String = "" // "" = umum, "PCX", "Scoopy"
 )
