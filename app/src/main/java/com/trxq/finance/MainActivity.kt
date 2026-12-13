@@ -173,11 +173,12 @@ fun FinanceApp(context: Context, vm: FinanceViewModel, onLanguageChange: (String
     Scaffold(
         bottomBar = {
             NavigationBar(containerColor = Color.White) {
+                // Semua ikon di bawah tersedia di material-icons-core
                 val navItems = listOf(
                     Triple(stringResource(id = R.string.nav_summary), Icons.Default.Home, 0),
                     Triple(stringResource(id = R.string.nav_transactions), Icons.Default.List, 1),
                     Triple("Motor", Icons.Default.Build, 2),
-                    Triple(stringResource(id = R.string.nav_report), Icons.Default.Menu, 3),       // ✅
+                    Triple(stringResource(id = R.string.nav_report), Icons.Default.Menu, 3),
                     Triple(stringResource(id = R.string.settings), Icons.Default.Settings, 4)
                 )
                 navItems.forEach { (label, icon, index) ->
@@ -494,7 +495,10 @@ fun MotorScreen(
                     Column {
                         Text("Total Pengeluaran Motor", color = Color.White.copy(alpha = 0.85f), fontSize = 12.sp)
                         Text("Rp ${formatRibuan(grandTotal)}", color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.Bold)
-                        Text("${motorTx.size} pembelian • ${month.month.name.lowercase().replaceFirstChar { it.uppercase() }} ${month.year}", color = Color.White.copy(alpha = 0.75f), fontSize = 11.sp)
+                        Text(
+                            "${motorTx.size} pembelian • ${month.month.name.lowercase().replaceFirstChar { it.uppercase() }} ${month.year}",
+                            color = Color.White.copy(alpha = 0.75f), fontSize = 11.sp
+                        )
                     }
                 }
             }
@@ -893,8 +897,11 @@ fun SettingsScreen(context: Context, vm: FinanceViewModel, currentMonth: YearMon
         Spacer(modifier = Modifier.height(8.dp))
         Card(shape = RoundedCornerShape(16.dp), colors = CardDefaults.cardColors(containerColor = Color.White)) {
             Column {
+                // Menu Bahasa
                 Row(modifier = Modifier.fillMaxWidth().clickable { showLanguageDialog = true }.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.size(40.dp).background(Color(0xFF9C27B0), RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) { Icon(Icons.Default.Language, contentDescription = null, tint = Color.White) }
+                    Box(Modifier.size(40.dp).background(Color(0xFF9C27B0), RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
+                        Icon(Icons.Default.Settings, contentDescription = null, tint = Color.White)
+                    }
                     Spacer(modifier = Modifier.width(16.dp))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(stringResource(id = R.string.language), fontWeight = FontWeight.Medium)
@@ -905,6 +912,7 @@ fun SettingsScreen(context: Context, vm: FinanceViewModel, currentMonth: YearMon
 
                 HorizontalDivider(color = Color.LightGray.copy(alpha = 0.3f), modifier = Modifier.padding(horizontal = 16.dp))
 
+                // Menu Ekspor PDF
                 Row(modifier = Modifier.fillMaxWidth().clickable {
                     val monthlyTransactions = all.filter { it.date.startsWith(monthKey(currentMonth)) }
                     if (monthlyTransactions.isEmpty()) {
@@ -913,24 +921,41 @@ fun SettingsScreen(context: Context, vm: FinanceViewModel, currentMonth: YearMon
                         exportToPdf(context, currentMonth, monthlyTransactions)
                     }
                 }.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.size(40.dp).background(Color(0xFF3F51B5), RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) { Icon(Icons.Default.PictureAsPdf, contentDescription = null, tint = Color.White) }
+                    Box(Modifier.size(40.dp).background(Color(0xFF3F51B5), RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
+                        Icon(Icons.Default.Share, contentDescription = null, tint = Color.White)
+                    }
                     Spacer(modifier = Modifier.width(16.dp))
-                    Column(modifier = Modifier.weight(1f)) { Text("Ekspor Laporan PDF", fontWeight = FontWeight.Medium); Text("Simpan laporan bulan ini ke PDF", fontSize = 12.sp, color = TextGray) }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text("Ekspor Laporan PDF", fontWeight = FontWeight.Medium)
+                        Text("Simpan laporan bulan ini ke PDF", fontSize = 12.sp, color = TextGray)
+                    }
                 }
 
                 HorizontalDivider(color = Color.LightGray.copy(alpha = 0.3f), modifier = Modifier.padding(horizontal = 16.dp))
 
+                // Menu Ekspor JSON
                 Row(modifier = Modifier.fillMaxWidth().clickable { backupOut.launch("trxq-backup-${LocalDate.now()}.json") }.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.size(40.dp).background(Color(0xFF4CAF50), RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) { Icon(Icons.Default.CloudUpload, contentDescription = null, tint = Color.White) }
+                    Box(Modifier.size(40.dp).background(Color(0xFF4CAF50), RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
+                        Icon(Icons.Default.Add, contentDescription = null, tint = Color.White)
+                    }
                     Spacer(modifier = Modifier.width(16.dp))
-                    Column(modifier = Modifier.weight(1f)) { Text("Ekspor Data (Backup)", fontWeight = FontWeight.Medium); Text("Simpan ke file JSON", fontSize = 12.sp, color = TextGray) }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text("Ekspor Data (Backup)", fontWeight = FontWeight.Medium)
+                        Text("Simpan ke file JSON", fontSize = 12.sp, color = TextGray)
+                    }
                 }
                 HorizontalDivider(color = Color.LightGray.copy(alpha = 0.3f), modifier = Modifier.padding(horizontal = 16.dp))
 
+                // Menu Impor JSON
                 Row(modifier = Modifier.fillMaxWidth().clickable { backupIn.launch(arrayOf("application/json", "text/*")) }.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.size(40.dp).background(Color(0xFFF44336), RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) { Icon(Icons.Default.CloudDownload, contentDescription = null, tint = Color.White) }
+                    Box(Modifier.size(40.dp).background(Color(0xFFF44336), RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
+                        Icon(Icons.Default.KeyboardArrowDown, contentDescription = null, tint = Color.White)
+                    }
                     Spacer(modifier = Modifier.width(16.dp))
-                    Column(modifier = Modifier.weight(1f)) { Text("Impor Data (Restore)", fontWeight = FontWeight.Medium); Text("Pulihkan dari file JSON", fontSize = 12.sp, color = TextGray) }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text("Impor Data (Restore)", fontWeight = FontWeight.Medium)
+                        Text("Pulihkan dari file JSON", fontSize = 12.sp, color = TextGray)
+                    }
                 }
             }
         }
