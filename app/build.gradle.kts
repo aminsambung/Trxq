@@ -8,7 +8,7 @@ plugins {
 android {
     namespace = "com.trxq.finance"
     compileSdk = 35
-    
+
     defaultConfig {
         applicationId = "com.trxq.finance"
         minSdk = 24
@@ -18,17 +18,16 @@ android {
     }
 
     buildTypes {
-    release {
-        isMinifyEnabled = true
-        isShrinkResources = true
-        // TAMBAHKAN BARIS INI: Agar menggunakan kunci otomatis dari Android
-        signingConfig = signingConfigs.getByName("debug") 
-        proguardFiles(
-            getDefaultProguardFile("proguard-android-optimize.txt"),
-            "proguard-rules.pro"
-        )
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            signingConfig = signingConfigs.getByName("debug") // untuk testing release
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
     }
-}
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -47,11 +46,12 @@ dependencies {
     implementation("androidx.compose.ui:ui-graphics")
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.material3:material3")
-    
-    // CATATAN: Saya menghapus "material-icons-extended" di sini karena ukurannya sangat besar.
-    // Ikon standar (Home, List, Settings, dll) sudah otomatis ada di material3.
-    // implementation("androidx.compose.material:material-icons-extended") <-- DIHAPUS
-    
+
+    // ⚠️ material-icons-extended DIHAPUS untuk hemat ukuran APK.
+    // Jika Anda butuh ikon lain (PieChart, Motorcycle, CloudUpload, dll),
+    // uncomment baris di bawah:
+    // implementation("androidx.compose.material:material-icons-extended")
+
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
     implementation("androidx.room:room-runtime:2.6.1")
